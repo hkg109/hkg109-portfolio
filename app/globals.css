@@ -1,0 +1,251 @@
+@import "tailwindcss" source(none);
+@source "./";
+@theme inline {
+  --color-surface: var(--bg);
+  --color-ink: var(--fg);
+  --color-line: var(--border);
+  --color-panel: var(--card);
+  --color-muted: var(--sub);
+}
+@layer base {
+  body {
+    --bg: #fafafa;
+    --fg: #17181a;
+    --sub: #55585d;
+    --border: #dedfe1;
+    --card: #eeeef0;
+    @apply bg-surface text-ink text-[15px] leading-relaxed tracking-[-.02em];
+    font-family: Arial, "Malgun Gothic", sans-serif;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  body.dark {
+    --bg: #151617;
+    --fg: #f6f6f6;
+    --sub: #bbbcc1;
+    --border: #383a3f;
+    --card: #252629;
+  }
+  a,
+  button {
+    @apply cursor-pointer underline decoration-neutral-400 underline-offset-4 hover:decoration-current;
+  }
+  button:disabled {
+    @apply opacity-40 cursor-default;
+  }
+  header {
+    @apply sticky top-0 z-20 border-b border-line bg-surface;
+  }
+  main,
+  article,
+  footer,
+  .wrap {
+    @apply mx-auto w-[min(1040px,100%_-_64px)] max-[781px]:w-[calc(100%_-_40px)];
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-bold;
+  }
+  h1 {
+    @apply text-[50px] tracking-[-.055em] leading-tight max-[781px]:text-[34px];
+  }
+  h1 span {
+    @apply font-medium text-muted;
+  }
+  h2 {
+    @apply text-[17px] tracking-tight;
+  }
+  h3 {
+    @apply text-3xl tracking-tight max-[781px]:text-xl;
+  }
+  p,
+  nav,
+  small,
+  time {
+    @apply text-muted;
+  }
+  p,
+  .summary,
+  .intro {
+    @apply whitespace-pre-line;
+  }
+  section,
+  footer,
+  #index {
+    @apply scroll-mt-20;
+  }
+  article {
+    @apply py-12;
+  }
+  article h1 {
+    @apply mt-9 mb-4;
+  }
+}
+@layer components {
+  .row,
+  .wrap,
+  nav,
+  .links {
+    @apply flex items-center gap-6;
+  }
+  .row {
+    @apply justify-between;
+  }
+  .wrap {
+    @apply h-14 text-sm;
+  }
+  .logo {
+    @apply mr-auto text-base font-bold;
+  }
+  header a,
+  header button,
+  .work {
+    @apply no-underline;
+  }
+  header a:hover,
+  .work:hover h3 {
+    @apply underline underline-offset-4;
+  }
+  #mode {
+    @apply text-xl;
+  }
+  #menu {
+    @apply hidden;
+  }
+  .hero {
+    @apply flex justify-between items-end gap-8 pt-[72px] pb-16;
+  }
+  .hero p {
+    @apply text-lg mt-4 mb-7;
+  }
+  .intro {
+    @apply text-lg;
+  }
+  .bio p {
+    @apply text-sm mb-2 mt-0;
+  }
+  .links {
+    @apply flex-wrap gap-x-5 gap-y-2 text-sm;
+  }
+  .sectionhead {
+    @apply mb-6 text-sm;
+  }
+  .work {
+    @apply flex flex-col-reverse justify-end gap-4 min-w-0;
+  }
+  .work img {
+    @apply w-full aspect-[1.9] object-contain bg-panel rounded-lg;
+  }
+  .feature {
+    @apply grid grid-cols-[34%_minmax(0,1fr)] items-center gap-10 rounded-lg bg-panel p-10;
+  }
+  .feature.plain {
+    @apply block;
+  }
+  .feature img {
+    @apply aspect-[1.7];
+  }
+  .summary {
+    @apply text-base mt-3 mb-3;
+  }
+  .meta,
+  .sub {
+    @apply text-sm text-muted;
+  }
+  .description {
+    @apply border-t border-neutral-400/60 mt-6 pt-5 text-sm leading-7;
+  }
+  .description p {
+    @apply mb-3 line-clamp-4;
+  }
+  .more {
+    @apply grid grid-cols-2 gap-6 my-9;
+  }
+  .more h3 {
+    @apply text-xl;
+  }
+  .more .plain {
+    @apply bg-panel p-6 rounded-lg justify-center;
+  }
+  #index {
+    @apply mb-14;
+  }
+  #index .row {
+    @apply no-underline hover:underline py-4 border-b border-line;
+  }
+  #about,
+  footer,
+  .case {
+    @apply grid grid-cols-[26%_1fr] border-t border-line pt-6 pb-12;
+  }
+  .entry {
+    @apply grid grid-cols-[22%_1fr_auto] gap-2 border-b border-line py-5 text-sm first:pt-0 last:border-0;
+  }
+  time {
+    @apply text-[13px] font-mono;
+  }
+  footer .links {
+    @apply mt-4;
+  }
+  #email {
+    @apply text-2xl;
+  }
+  #visual {
+    @apply bg-panel p-6 my-8 rounded-lg;
+  }
+  #visual img {
+    @apply max-h-[650px] mx-auto;
+  }
+  #toast {
+    @apply fixed bottom-6 left-1/2 -translate-x-1/2 bg-ink text-surface rounded-md py-3 px-5;
+  }
+  @media (max-width: 780px) {
+    #menu {
+      @apply block;
+    }
+    nav {
+      @apply hidden absolute top-full inset-x-0 bg-surface py-3 px-5 border-y border-line;
+    }
+    nav.open {
+      @apply grid gap-0;
+    }
+    nav a {
+      @apply py-3;
+    }
+    .hero {
+      @apply block pt-11 pb-14;
+    }
+    .hero p,
+    .intro {
+      @apply text-base;
+    }
+    .bio {
+      @apply mt-8;
+    }
+    .bio p {
+      @apply text-sm;
+    }
+    .feature {
+      @apply flex flex-col-reverse bg-transparent p-0 gap-4 items-stretch;
+    }
+    .description {
+      @apply hidden;
+    }
+    .more,
+    #about,
+    footer,
+    .case {
+      @apply grid-cols-1 gap-6;
+    }
+    .entry {
+      @apply grid-cols-[1fr_auto];
+    }
+    .entry > div {
+      @apply row-start-2 col-span-full;
+    }
+    .entry time {
+      @apply col-start-2 row-start-1;
+    }
+  }
+}
