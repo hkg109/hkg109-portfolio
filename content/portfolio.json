@@ -1,5 +1,5 @@
 {
-  "revision": 0,
+  "revision": 1,
   "profile": {
     "name": "",
     "english": "",
@@ -12,5 +12,6 @@
     "resume": ""
   },
   "projects": [],
-  "entries": []
+  "entries": [],
+  "admin": "uByeBMslKV2IRyirmR7IgTQ8cLNTlTNqExWW/2rM4PCXLAasOs77yRNbkEpchnz6VkCwY5IJ1NwEDBmdzRoLjbTUHR3H+PYO30t0SGWcmxDJE/6juISvvw0mrhQrpSl8i593r3J2NoS0jLuHSoqMjaVVB+EqAehhpSxwzKUDmvrF+ps2cBGbRKNOLVck2p4NBeXce3CX+qQHW0HMIiAahovFozWm7NnK0IWN/ap4kdHY77gjr2bdgw=="
 }
