@@ -11,7 +11,7 @@ Next.js App Router, React, TypeScript, Tailwind CSS. 관리자 화면에서 프�
 
 | 변수 | 용도 |
 | --- | --- |
-| ADMIN_PASSWORD | 16자 이상의 긴 무작위 비밀번호 |
+| ADMIN_PASSWORD | 8자 이상의 무작위 비밀번호 |
 | SESSION_SECRET | 서명 쿠키용 무작위 비밀값, 32자 이상 |
 | CONTENT_KEY | 32바이트 무작위 키를 64자리 16진수로 표현. 로컬과 프로덕션에 같은 값 사용 |
 | GITHUB_TOKEN | 위 저장소 전용 토큰 |

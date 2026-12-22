@@ -45,8 +45,8 @@ async function handle(req: NextRequest) {
   }
   if (action === "login") {
     const pw = process.env.ADMIN_PASSWORD;
-    if (!pw || pw.length < 16)
-      return error("서버에 16자 이상의 관리자 비밀번호를 설정하세요.", 503);
+    if (!pw || pw.length < 8)
+      return error("서버에 8자 이상의 관리자 비밀번호를 설정하세요.", 503);
     failures = failures.filter((t) => now - t < 60000);
     if (failures.length >= 8) return error("1분 후 다시 시도하세요.", 429);
     const input = await req.text();
