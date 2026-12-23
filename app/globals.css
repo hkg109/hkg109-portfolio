@@ -222,15 +222,14 @@ body:not(.dark) .sun {
   color: var(--award);
 }
 
+/* Shots are 1360x800. 340px leaves room for the header, heading and text. */
 .project {
   display: block;
+  max-width: max(480px, calc((100svh - 340px) * 1.7));
 }
 .project img {
   width: 100%;
-  height: clamp(200px, 46svh, 420px);
   margin-bottom: 20px;
-  object-fit: cover;
-  object-position: top;
   border: 1px solid var(--line);
   border-radius: 10px;
 }
@@ -359,9 +358,6 @@ main > .link {
   header a,
   header button {
     padding: 4px 6px;
-  }
-  .project img {
-    height: auto;
   }
   .properties div {
     grid-template-columns: 96px 1fr;
