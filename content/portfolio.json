@@ -106,13 +106,13 @@
     },
     {
       "category": "활동",
-      "title": "정보시스템학과 부학생회장",
-      "description": "제17대 학생회 가온, 운영 플랫폼 개발",
-      "role": "풀스택 개발 주도",
-      "stack": "Next.js, TypeScript, Supabase",
-      "details": "ERP 관점에서 업무, 일정, 회의록을 하나의 데이터베이스로 통합\n학생 건의의 접수, 처리, 답변을 CRM 관점의 업무 흐름으로 구현\n직책별 권한을 데이터베이스 접근 정책(RLS)으로 적용",
-      "period": "2027 예정",
-      "project": "council-platform"
+      "title": "정보시스템학과 학생회 홍보국원",
+      "description": "제16대 학생회 휘연, 9월 행사용 모의투자 게임 개발",
+      "role": "풀스택 개발",
+      "stack": "React, Node.js, Express, PostgreSQL",
+      "details": "백엔드: 주식 거래, 주가 변동, 순위 계산 서버 개발\n거래처리시스템(TPS) 관점에서 주문을 트랜잭션으로 묶어 데이터 일관성 확보\n프론트엔드: 투자 대시보드와 행사 중계 화면 개발",
+      "period": "2026",
+      "project": ""
     },
     {
       "category": "활동",
@@ -126,13 +126,13 @@
     },
     {
       "category": "활동",
-      "title": "정보시스템학과 학생회 홍보국원",
-      "description": "제16대 학생회 휘연, 9월 행사용 모의투자 게임 개발",
-      "role": "풀스택 개발",
-      "stack": "React, Node.js, Express, PostgreSQL",
-      "details": "백엔드: 주식 거래, 주가 변동, 순위 계산 서버 개발\n거래처리시스템(TPS) 관점에서 주문을 트랜잭션으로 묶어 데이터 일관성 확보\n프론트엔드: 투자 대시보드와 행사 중계 화면 개발",
-      "period": "2026",
-      "project": ""
+      "title": "정보시스템학과 부학생회장",
+      "description": "제17대 학생회 가온, 운영 플랫폼 개발",
+      "role": "풀스택 개발 주도",
+      "stack": "Next.js, TypeScript, Supabase",
+      "details": "ERP 관점에서 업무, 일정, 회의록을 하나의 데이터베이스로 통합\n학생 건의의 접수, 처리, 답변을 CRM 관점의 업무 흐름으로 구현\n직책별 권한을 데이터베이스 접근 정책(RLS)으로 적용",
+      "period": "2027 예정",
+      "project": "council-platform"
     }
   ]
 }
