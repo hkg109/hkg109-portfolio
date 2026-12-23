@@ -1,50 +1,75 @@
 import { notFound } from "next/navigation";
-import { publicSite } from "../../../lib/store";
-import { Frame, Links } from "../../site";
-export const dynamic = "force-dynamic";
+import { site } from "../../../lib/site";
+import { Frame, Links, Properties, Tags } from "../../site";
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return site.projects.map(({ id }) => ({ id }));
+}
 type Props = { params: Promise<{ id: string }> };
 async function find({ params }: Props) {
   const { id } = await params,
-    site = await publicSite(),
     item = site.projects.find((p) => p.id === id);
   if (!item) notFound();
-  return { site, item };
+  return item;
 }
 export async function generateMetadata(props: Props) {
-  const { item } = await find(props);
+  const item = await find(props);
   return { title: item.title, description: item.summary };
 }
 export default async function Detail(props: Props) {
-  const { site, item: p } = await find(props);
+  const p = await find(props);
   return (
-    <Frame site={site}>
-      <article>
-        <a href="/#projects">← 프로젝트 목록</a>
-        <h1>{p.title}</h1>
-        <p>{[p.role, p.period].filter(Boolean).join(" · ")}</p>
-        <div className="summary">{p.summary}</div>
+    <Frame>
+      <main>
         {p.image && (
-          <div id="visual">
-            <img src={"/media/" + p.image} alt={p.title} />
-          </div>
+          <img
+            className="cover"
+            src={"/images/" + p.image}
+            alt={p.title + " 화면"}
+          />
         )}
-        {Object.entries({
-          "기술 스택": p.stack,
-          문제: p.problem,
-          "내가 구현한 부분": p.solution,
-          "결과와 회고": p.result,
-        }).map(([k, v]) =>
-          v ? (
-            <div className="case" key={k}>
-              <h2>{k}</h2>
-              <p>{v}</p>
-            </div>
-          ) : null,
+        <h1>{p.title}</h1>
+        <p className="lead">{p.summary}</p>
+        <Properties
+          rows={{
+            Role: p.role,
+            Responsibilities: p.duty,
+            Period: p.period,
+            Award: p.award && <span className="award">{p.award}</span>,
+            Stack: p.stack && <Tags stack={p.stack} />,
+            Links: (p.demo || p.github) && (
+              <span className="links">
+                <Links links={{ "Live site": p.demo, GitHub: p.github }} />
+              </span>
+            ),
+          }}
+        />
+        {p.problem && (
+          <section>
+            <h2>Problem</h2>
+            <p>{p.problem}</p>
+          </section>
         )}
-        <div className="links">
-          <Links links={{ GitHub: p.github, Demo: p.demo }} />
-        </div>
-      </article>
+        {p.solution && (
+          <section>
+            <h2>What I built</h2>
+            <ul>
+              {p.solution.split("\n").map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {p.result && (
+          <section>
+            <h2>Outcome</h2>
+            <p>{p.result}</p>
+          </section>
+        )}
+        <a className="link" href="/projects">
+          All projects
+        </a>
+      </main>
     </Frame>
   );
 }
