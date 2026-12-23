@@ -1,90 +1,143 @@
-import type { Site, Project } from "../lib/model";
+import type { Project } from "../lib/model";
+import { site } from "../lib/site";
 import { Header, Copy } from "./controls";
+const { profile: p, projects, entries } = site;
 export function Links({ links }: { links: Record<string, string> }) {
   return (
     <>
       {Object.entries(links).map(([name, url]) =>
         url ? (
-          <a key={name} href={url} target="_blank" rel="noreferrer">
-            {name} ↗
+          <a
+            className="link"
+            key={name}
+            href={url}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {name}
           </a>
         ) : null,
       )}
     </>
   );
 }
-export function Frame({
-  site,
-  children,
+// Notion-style property table: label on the left, value on the right.
+export function Properties({
+  rows,
 }: {
-  site: Site;
-  children: React.ReactNode;
+  rows: Record<string, React.ReactNode>;
 }) {
-  const p = site.profile,
-    contact = !!(p.email || p.github || p.resume || p.notion);
+  return (
+    <dl className="properties">
+      {Object.entries(rows).map(([label, value]) =>
+        value ? (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ) : null,
+      )}
+    </dl>
+  );
+}
+export function Tags({ stack }: { stack: string }) {
+  return (
+    <span className="tags">
+      {stack.split(", ").map((x) => (
+        <span key={x}>{x}</span>
+      ))}
+    </span>
+  );
+}
+export function Frame({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <Header
-        name={p.name || p.english}
-        projects={!!site.projects.length}
-        about={!!site.entries.length}
-        contact={contact}
-        resume={p.resume}
-      />
+      <Header name={p.english || p.name} />
       {children}
-      <footer id="contact">
-        <h2>{contact ? "Contact" : ""}</h2>
-        <div>
-          {p.email && <span id="email">{p.email}</span>}
-          <div className="links">
-            {p.email && (
-              <>
-                <Copy email={p.email} />
-                <a href={"mailto:" + p.email}>메일 작성 ↗</a>
-              </>
-            )}
-            <Links
-              links={{ GitHub: p.github, Notion: p.notion, Resume: p.resume }}
-            />
-            <a href="#">맨 위로 ↑</a>
-            <a className="sub" href="/admin">
-              관리
-            </a>
-          </div>
-        </div>
-      </footer>
     </>
   );
 }
-export function Card({
-  item: p,
-  first = false,
-}: {
-  item: Project;
-  first?: boolean;
-}) {
+export function ProjectItem({ item }: { item: Project }) {
   return (
-    <a
-      className={
-        "work " + (first ? "feature " : "") + (!p.image ? "plain" : "")
-      }
-      href={"/projects/" + p.id}
-    >
-      <div>
-        <h3>{p.title}</h3>
-        <div className="summary">{p.summary}</div>
-        <div className="meta">
-          {[p.role, p.period].filter(Boolean).join(" · ")}
-        </div>
-        {first && (
-          <div className="description">
-            <p>{p.solution || p.stack}</p>프로젝트 보기 →
-          </div>
-        )}
+    <a className="project" href={"/projects/" + item.id}>
+      {item.image && <img src={"/images/" + item.image} alt="" />}
+      <div className="title">
+        <h3>{item.title}</h3>
+        <time>{item.period}</time>
       </div>
-      {p.image && (
-        <img src={"/media/" + p.image} alt={p.title + " 대표 화면"} />
-      )}
+      <p>{item.summary}</p>
+      <p className="duty">
+        <b>{item.role}</b>
+        {item.duty}
+      </p>
+      <div className="tags">
+        {item.award && <span className="award">{item.award}</span>}
+        <Tags stack={item.stack} />
+      </div>
     </a>
+  );
+}
+export function Experience() {
+  return (
+    <ul className="rows">
+      {entries.map((x, i) => (
+        <li key={i}>
+          <span>{x.category !== entries[i - 1]?.category && x.category}</span>
+          <div>
+            <h3>
+              {projects.some((y) => y.id === x.project) ? (
+                <a className="link" href={"/projects/" + x.project}>
+                  {x.title}
+                </a>
+              ) : (
+                x.title
+              )}
+            </h3>
+            {x.description && <p>{x.description}</p>}
+            {x.role && (
+              <p>
+                <b>{x.role}</b> {x.stack}
+              </p>
+            )}
+            {x.details && (
+              <ul>
+                {x.details.split("\n").map((d) => (
+                  <li key={d}>{d}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <time>{x.period}</time>
+        </li>
+      ))}
+    </ul>
+  );
+}
+export function Contact() {
+  return (
+    <div className="callout">
+      <p>프로젝트나 협업에 대해 편하게 연락 주세요.</p>
+      <a className="email" href={"mailto:" + p.email}>
+        {p.email}
+      </a>
+      <div className="links">
+        <Copy email={p.email} />
+        <Links links={{ GitHub: p.github, Notion: p.notion }} />
+      </div>
+    </div>
+  );
+}
+export function Skills() {
+  return (
+    <div className="skills">
+      <Properties
+        rows={Object.fromEntries(
+          Object.entries(site.skills).map(([group, stack]) => [
+            group,
+            <Tags key={group} stack={stack} />,
+          ]),
+        )}
+      />
+    </div>
   );
 }
