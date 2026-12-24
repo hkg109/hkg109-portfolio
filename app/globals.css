@@ -406,7 +406,7 @@ main > .link {
     padding: 4px 6px;
   }
   .properties div {
-    grid-template-columns: 96px 1fr;
+    grid-template-columns: 120px 1fr;
   }
   .rows > li {
     grid-template-columns: 1fr;
@@ -418,6 +418,16 @@ main > .link {
   .when {
     display: flex;
     gap: 10px;
+  }
+}
+/* Five menu items do not fit the smallest phones at the normal spacing. */
+@media (max-width: 345px) {
+  header {
+    padding: 0 6px;
+  }
+  header a,
+  header button {
+    padding: 4px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
