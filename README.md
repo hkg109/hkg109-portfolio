@@ -23,12 +23,20 @@ Next.js App Router, React, TypeScript, Tailwind CSS로 만든 정적 포트폴�
   "result": "결과와 회고",
   "github": "https://github.com/...",
   "demo": "",
-  "image": "my-project.webp"
+  "image": "my-project.webp",
+  "features": [
+    {
+      "title": "기능 이름",
+      "description": "무엇을 하는 기능인지",
+      "image": "my-project-feature.webp"
+    }
+  ]
 }
 ```
 
 - `id`는 주소(`/projects/my-project`)가 된다. 영문 소문자, 숫자, `-`만 쓰고 겹치지 않게 한다.
-- `image`는 `public/images/`에 넣은 파일 이름이다.
+- `image`는 `public/images/`에 넣은 파일 이름이다. 1360x800으로 캡처한다.
+- `features`는 상세 페이지의 Key features에 순서대로 나온다. 없으면 `[]`로 둔다.
 
 `entries`는 학력, 수상, 경험이다. `category`가 같은 항목은 이어서 적는다. `project`에 프로젝트 `id`를 적으면 그 프로젝트로 연결된다. 메인과 `/resume`에 함께 나오고, `/resume`에서 PDF로 저장할 수 있다.
 
