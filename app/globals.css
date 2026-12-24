@@ -327,6 +327,18 @@ b {
   border: 1px solid var(--line);
   border-radius: 10px;
 }
+.feature + .feature {
+  margin-top: 48px;
+}
+.feature h3 {
+  font-size: 18px;
+}
+.feature img {
+  width: 100%;
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
 .lead {
   margin-top: 10px;
   font-size: 18px;

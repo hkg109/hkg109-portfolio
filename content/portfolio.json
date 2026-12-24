@@ -32,7 +32,29 @@
       "result": "작업을 이슈와 PR 단위로 나눠 진행했고, 권한 규칙은 pgTAP으로 테스트했습니다.",
       "github": "https://github.com/INFOSYS-COUNCIL/council-platform",
       "demo": "https://council-platform-blue.vercel.app",
-      "image": "council-platform.webp"
+      "image": "council-platform.webp",
+      "features": [
+        {
+          "title": "통합 대시보드",
+          "description": "마감이 가까운 업무, 이번 주 일정, 처리할 건의를 한 화면에 모았습니다. 숫자를 누르면 해당 목록으로 바로 이동합니다.",
+          "image": "council-platform-dashboard.webp"
+        },
+        {
+          "title": "회의록 실시간 공동 편집",
+          "description": "여러 명이 같은 회의록을 동시에 씁니다. 접속한 사람과 저장 상태가 표시되고, 완성한 회의록은 PDF나 Markdown으로 저장합니다.",
+          "image": "council-platform-meeting.webp"
+        },
+        {
+          "title": "건의 처리",
+          "description": "학생이 보낸 건의에 담당 부서와 담당자를 정하고 상태를 관리합니다. 작성자에게 보내는 공개 답변과 학생회만 보는 내부 메모를 나눴습니다.",
+          "image": "council-platform-suggestion.webp"
+        },
+        {
+          "title": "일정 관리",
+          "description": "회의와 행사를 달력에 모아 보고, 업무 마감일도 같은 달력에서 확인합니다. 일간부터 연간까지 보기를 바꿀 수 있습니다.",
+          "image": "council-platform-schedule.webp"
+        }
+      ]
     },
     {
       "id": "ah-matda",
@@ -48,7 +70,24 @@
       "result": "정보시스템학과 해커톤의 상위 트랙인 Sprint 트랙에서 2위를 수상했습니다.",
       "github": "https://github.com/hkg109/infosys-hackathon-corrected",
       "demo": "",
-      "image": "ah-matda.webp"
+      "image": "ah-matda.webp",
+      "features": [
+        {
+          "title": "트랙 비교",
+          "description": "진로, 입대 시기, 학점 부담이 다른 계획을 같은 항목으로 나란히 놓아 비교합니다.",
+          "image": "ah-matda-compare.webp"
+        },
+        {
+          "title": "추천 이유 설명",
+          "description": "1순위로 고른 이유를 핵심 과목을 듣는 시점, 학기별 학점 같은 수치로 보여 줍니다.",
+          "image": "ah-matda-reason.webp"
+        },
+        {
+          "title": "학기별 로드맵",
+          "description": "고른 계획을 학기별 과목표로 펼칩니다. 남은 학점과 예상 완료 시점, 미리 준비할 일도 함께 보여 줍니다.",
+          "image": "ah-matda-roadmap.webp"
+        }
+      ]
     },
     {
       "id": "gyonyang-pick",
@@ -64,7 +103,24 @@
       "result": "핵심 사용 흐름을 Playwright로 자동 테스트하고, iPad Safari에서 메뉴가 동작하지 않던 문제를 고친 뒤 테스트 범위에 넣었습니다.",
       "github": "https://github.com/hkg109/gyonyang-pick",
       "demo": "https://gyonyang-pick.vercel.app",
-      "image": "gyonyang-pick.webp"
+      "image": "gyonyang-pick.webp",
+      "features": [
+        {
+          "title": "드래그로 시간 선택",
+          "description": "수업을 들을 수 있는 시간을 표에서 드래그해 칠합니다. 고른 시간은 추천 조건으로 쓰입니다.",
+          "image": "gyonyang-pick-time.webp"
+        },
+        {
+          "title": "조건에 맞는 조합 추천",
+          "description": "시간이 겹치지 않는 과목 조합을 추천하고, 어떤 조건에 맞는지 함께 알려 줍니다. 마음에 드는 과목은 바로 즐겨찾기에 담습니다.",
+          "image": "gyonyang-pick-recommend.webp"
+        },
+        {
+          "title": "과목 리포트",
+          "description": "지망한 과목의 모의 경쟁률, 만족도, 성적 비율, 강의평 요약을 한 화면에서 확인합니다.",
+          "image": "gyonyang-pick-report.webp"
+        }
+      ]
     },
     {
       "id": "hjs-study",
@@ -80,7 +136,24 @@
       "result": "키를 누를 때마다 문서 전체를 다시 해석하던 구조를 고쳐 편집기의 입력 지연을 개선했습니다.",
       "github": "https://github.com/hkg109/my-hyu-study-site",
       "demo": "https://my-hyu-study-site.vercel.app",
-      "image": "hjs-study.webp"
+      "image": "hjs-study.webp",
+      "features": [
+        {
+          "title": "과목별 강의 정리",
+          "description": "강의를 학년, 학기, 과목 순서로 분류해 보여 줍니다.",
+          "image": "hjs-study-lectures.webp"
+        },
+        {
+          "title": "강의 노트",
+          "description": "Markdown으로 쓴 강의에 목차와 읽은 정도를 함께 표시합니다. 북마크하거나 PDF로 저장할 수 있습니다.",
+          "image": "hjs-study-note.webp"
+        },
+        {
+          "title": "전체 노트 검색",
+          "description": "단축키로 검색창을 열어 제목, 태그, 본문에서 찾고 키보드만으로 이동합니다.",
+          "image": "hjs-study-search.webp"
+        }
+      ]
     }
   ],
   "entries": [

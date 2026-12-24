@@ -2,6 +2,7 @@ import { z } from "zod";
 const text = z.string().trim().max(5000);
 const link = z.union([z.literal(""), z.url({ protocol: /^https?$/ })]);
 const slug = z.string().regex(/^[a-z0-9-]+$/);
+const file = z.string().regex(/^[\w.-]+$/);
 const profile = z.object({
   name: text,
   english: text,
@@ -26,7 +27,10 @@ const project = z.object({
   result: text,
   github: link,
   demo: link,
-  image: z.union([z.literal(""), z.string().regex(/^[\w.-]+$/)]),
+  image: z.union([z.literal(""), file]),
+  features: z.array(
+    z.object({ title: text.min(1), description: text, image: file }),
+  ),
 });
 const entry = z.object({
   category: text.min(1),

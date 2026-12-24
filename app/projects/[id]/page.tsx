@@ -60,6 +60,24 @@ export default async function Detail(props: Props) {
             </ul>
           </section>
         )}
+        {p.features.length > 0 && (
+          <section>
+            <h2>Key features</h2>
+            {p.features.map((f) => (
+              <div className="feature" key={f.image}>
+                <h3>{f.title}</h3>
+                <p>{f.description}</p>
+                <img
+                  src={"/images/" + f.image}
+                  alt={f.title + " 화면"}
+                  width={1360}
+                  height={800}
+                  loading="lazy"
+                />
+              </div>
+            ))}
+          </section>
+        )}
         {p.result && (
           <section>
             <h2>Outcome</h2>
