@@ -273,23 +273,57 @@ b {
 
 .rows > li {
   display: grid;
-  grid-template-columns: 132px 1fr auto;
+  grid-template-columns: 1fr auto;
   gap: 2px 20px;
   padding: 11px 0;
   border-top: 1px solid var(--line);
 }
-.rows.plain > li {
-  grid-template-columns: 1fr auto;
-}
 .rows > li:last-child {
   border-bottom: 1px solid var(--line);
 }
-.rows > li > span,
 .rows p,
-.rows > li > a,
-.rows time {
+.rows time,
+.when {
   font-size: 15px;
   color: var(--soft);
+}
+
+/* The dot and the line sit in the gap between the date and the text. */
+.timeline > li {
+  --dot: 144px;
+  position: relative;
+  grid-template-columns: 120px 1fr;
+  gap: 4px 60px;
+  padding: 0 0 32px;
+  border: 0;
+}
+.timeline > li:last-child {
+  padding-bottom: 0;
+  border: 0;
+}
+.timeline > li::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: var(--dot);
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--text);
+  border-radius: 50%;
+}
+.timeline > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 19px;
+  bottom: -7px;
+  left: calc(var(--dot) + 5.5px);
+  width: 1px;
+  background: var(--soft);
+}
+.when time {
+  display: block;
+  font-weight: 600;
+  color: var(--text);
 }
 
 .callout {
@@ -377,11 +411,13 @@ main > .link {
   .rows > li {
     grid-template-columns: 1fr;
   }
-  .rows.plain > li {
-    grid-template-columns: 1fr;
+  .timeline > li {
+    --dot: 0px;
+    padding-left: 30px;
   }
-  .rows > li > span:empty {
-    display: none;
+  .when {
+    display: flex;
+    gap: 10px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -434,14 +470,23 @@ main > .link {
     break-inside: avoid;
   }
   .rows > li {
-    grid-template-columns: 60px 1fr auto;
     padding: 6px 0;
     break-inside: avoid;
+  }
+  .timeline > li {
+    padding: 0 0 12px;
+  }
+  .timeline > li::before {
+    top: 4px;
+  }
+  .timeline > li:not(:last-child)::after {
+    top: 16px;
+    bottom: -4px;
   }
   .properties,
   .rows p,
   .rows time,
-  .rows > li > span,
+  .when,
   .rows > li ul,
   .tags > span:not(.tags) {
     font-size: 12.5px;

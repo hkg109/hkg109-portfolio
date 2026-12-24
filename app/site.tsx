@@ -79,10 +79,15 @@ export function ProjectItem({ item }: { item: Project }) {
 }
 export function Experience() {
   return (
-    <ul className="rows">
+    <ul className="rows timeline">
       {entries.map((x, i) => (
         <li key={i}>
-          <span>{x.category !== entries[i - 1]?.category && x.category}</span>
+          <div className="when">
+            <time>{x.period}</time>
+            {x.category !== entries[i - 1]?.category && (
+              <span>{x.category}</span>
+            )}
+          </div>
           <div>
             <h3>
               {projects.some((y) => y.id === x.project) ? (
@@ -107,7 +112,6 @@ export function Experience() {
               </ul>
             )}
           </div>
-          <time>{x.period}</time>
         </li>
       ))}
     </ul>

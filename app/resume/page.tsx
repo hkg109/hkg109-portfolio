@@ -29,7 +29,7 @@ export default function Resume() {
         </section>
         <section>
           <h2>Projects</h2>
-          <ul className="rows plain">
+          <ul className="rows">
             {projects.map((x) => (
               <li key={x.id}>
                 <div>
