@@ -46,7 +46,7 @@ export default async function Detail(props: Props) {
         />
         {p.problem && (
           <section>
-            <h2>Problem</h2>
+            <h2>Why it exists</h2>
             <p>{p.problem}</p>
           </section>
         )}
@@ -80,12 +80,12 @@ export default async function Detail(props: Props) {
         )}
         {p.result && (
           <section>
-            <h2>Outcome</h2>
+            <h2>How it turned out</h2>
             <p>{p.result}</p>
           </section>
         )}
         <a className="link" href="/projects">
-          All projects
+          Back to projects
         </a>
       </main>
     </Frame>

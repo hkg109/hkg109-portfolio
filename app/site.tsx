@@ -1,6 +1,7 @@
 import type { Project } from "../lib/model";
 import { site } from "../lib/site";
 import { Header, Copy } from "./controls";
+import { Draw } from "./draw";
 const { profile: p, projects, entries } = site;
 export function Links({ links }: { links: Record<string, string> }) {
   return (
@@ -54,6 +55,7 @@ export function Frame({ children }: { children: React.ReactNode }) {
     <>
       <Header name={p.english || p.name} />
       {children}
+      <Draw />
     </>
   );
 }
@@ -79,7 +81,7 @@ export function ProjectItem({ item }: { item: Project }) {
 }
 export function Experience() {
   return (
-    <ul className="rows timeline">
+    <ul className="rows">
       {entries.map((x, i) => (
         <li key={i}>
           <div className="when">
@@ -120,7 +122,7 @@ export function Experience() {
 export function Contact() {
   return (
     <div className="callout">
-      <p>프로젝트나 협업에 대해 편하게 연락 주세요.</p>
+      <p>협업 및 문의 이메일</p>
       <a className="email" href={"mailto:" + p.email}>
         {p.email}
       </a>

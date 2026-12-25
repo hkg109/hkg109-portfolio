@@ -19,7 +19,9 @@ export default function Home() {
           <p className="intro">{p.intro}</p>
           <div className="buttons">
             <a className="button" href="/resume">
-              Resume
+              <span className="roll">
+                <span data-text="Open resume">Open resume</span>
+              </span>
             </a>
             {p.github && (
               <a
@@ -28,7 +30,9 @@ export default function Home() {
                 target="_blank"
                 rel="noreferrer"
               >
-                GitHub
+                <span className="roll">
+                  <span data-text="Code on GitHub">Code on GitHub</span>
+                </span>
               </a>
             )}
           </div>
@@ -40,11 +44,11 @@ export default function Home() {
           </section>
         ))}
         <section>
-          <h2>Experience & Education</h2>
+          <h2>Timeline</h2>
           <Experience />
         </section>
         <section>
-          <h2>Skills</h2>
+          <h2>Tools I use</h2>
           <Skills />
         </section>
         <section>

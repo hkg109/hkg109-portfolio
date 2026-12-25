@@ -12,7 +12,7 @@ export default function Resume() {
           <h1>{p.name}</h1>
           <SavePdf />
         </div>
-        <p className="role">{p.role.replaceAll("\n", ", ")}</p>
+        <p className="role">{p.role}</p>
         <Properties
           rows={{
             Email: <a href={"mailto:" + p.email}>{p.email}</a>,
@@ -32,6 +32,9 @@ export default function Resume() {
           <ul className="rows">
             {projects.map((x) => (
               <li key={x.id}>
+                <div className="when">
+                  <time>{x.period}</time>
+                </div>
                 <div>
                   <h3>
                     <a className="link" href={"/projects/" + x.id}>
@@ -44,7 +47,6 @@ export default function Resume() {
                   </p>
                   <p>{x.stack}</p>
                 </div>
-                <time>{x.period}</time>
               </li>
             ))}
           </ul>
