@@ -7,18 +7,20 @@ export function Header({ name }: { name: string }) {
     <header>
       <a href="/">{name || "Portfolio"}</a>
       <nav aria-label="Main">
-        {["About", "Projects", "Resume", "Contact"].map((x) => {
-          const href = "/" + x.toLowerCase();
-          return (
-            <a
-              key={x}
-              href={href}
-              aria-current={path.startsWith(href) ? "page" : undefined}
-            >
-              {x}
-            </a>
-          );
-        })}
+        {Object.entries({
+          Projects: "/projects",
+          Profile: "/about",
+          Resume: "/resume",
+          Contact: "/contact",
+        }).map(([name, href]) => (
+          <a
+            key={name}
+            href={href}
+            aria-current={path.startsWith(href) ? "page" : undefined}
+          >
+            {name}
+          </a>
+        ))}
         <button
           aria-label="Toggle dark mode"
           title="Toggle dark mode"
@@ -56,7 +58,9 @@ export function Header({ name }: { name: string }) {
 export function SavePdf() {
   return (
     <button className="button" onClick={() => print()}>
-      Save as PDF
+      <span className="roll">
+        <span data-text="Save as PDF">Save as PDF</span>
+      </span>
     </button>
   );
 }

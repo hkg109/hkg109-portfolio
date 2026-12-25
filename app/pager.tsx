@@ -10,7 +10,7 @@ export function Pager() {
       const header = document.querySelector("header")!.offsetHeight;
       const sections = [
         ...document.querySelectorAll<HTMLElement>(".pages > section"),
-      ].map((x) => ({ top: x.offsetTop - header, height: x.offsetHeight }));
+      ].map((x) => ({ top: x.offsetTop, height: x.offsetHeight }));
       const top = sectionTarget(
         sections,
         scrollY,
